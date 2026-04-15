@@ -1,0 +1,6 @@
+material,current_stock,min_required
+Palladium (Capacitors & Sensors),15.0,50.0
+Copper (Wiring),500.0,200.0
+Gold (Connectors),5.0,20.0
+Silver (Solder),250.0,100.0
+Crude Oil (Casing Plastics),1000.0,5000.0

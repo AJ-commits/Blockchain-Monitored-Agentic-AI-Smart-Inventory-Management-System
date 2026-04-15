@@ -1,0 +1,46 @@
+blockchain-agentic-architecture/
+├──venv/
+├──factory_master.db
+├── generate_warehouse_db.py
+├── 1_perception_layer/               # Gathers inventory data
+│   ├── data/                         # Local data storage
+│   │   └── internal_stock.csv        # Your local CSV stock file
+│   └── connectors/                   # Scripts to fetch data
+│       ├── live_materials_client.py  # Pulls live data from external API
+│
+│
+├── 2_conceptualization_layer/        # LangChain reasoning engine
+│   ├── agents/
+│   │   ├── perception_agent.py       # Merges API and CSV data into observations
+│   │   ├── planner.py                # Proposes inventory restocking actions
+│   │   ├── policy_checker.py         # AI-level check on budget or stock limits
+│   │   └── supervisor.py             # Sends proposals to the blockchain
+│   ├── tools/
+│   │   └── blockchain_monitor.py     # LangChain tool to talk to Java chaincode
+│   └── router_chain.py               # Connects all agents together
+│
+├── 3_blockchain_governance_layer/    # Hyperledger Fabric Network
+│   ├── chaincode-java/               # Your Java Smart Contracts
+│   │   ├── pom.xml                   # Maven dependencies
+│   │   └── src/main/java/org/inventory/
+│   │       ├── ActionRegistry.java   # Records action proposals
+│   │       ├── PolicyControl.java    # Enforces hard restocking limits
+│   │       └── Evaluation.java       # Validates the action format
+│
+│
+├── 4_action_layer_mcp/               # Actuation
+│   ├── action_executor.py            # Listens for approved Java contract events
+│   └── mcp_connectors/               # Executes the final API call to update stock
+│       └──sqlite_server.py           # Activates the sqlite server
+
+├── 5_frontend/                       # Streamlit Admin Dashboard
+│   ├── app.py                        # Main UI to view stock, AI logs, and ledger
+│   └── requirements.txt              # Frontend dependencies (streamlit, pandas)
+│
+├── docs/                             # Research paper and architecture diagrams
+     ├──ResearchPaper.pdf
+     ├──start_fabric.sh               # Fabric Docker and network setup files
+     ├──set-fabric_env.sh
+
+├── .env                              # API keys and network configs (Not to commit)
+└── README.md                         # Master setup instructions
